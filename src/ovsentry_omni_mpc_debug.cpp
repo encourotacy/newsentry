@@ -173,13 +173,6 @@ int main(int argc, char* argv[]) {
                     tools::draw_points(img, image_points, {0, 255, 0});  // 显示为绿色
                 }
 
-                if (command.control) {  // 绘制正在瞄准的位置
-                    Eigen::Vector4d aim_xyza = planner.aim_xyza;
-                    auto image_points =
-                        aim_solver.reproject_armor(aim_xyza.head(3), aim_xyza[3], target.name);
-                    tools::draw_points(img, image_points, {0, 255, 0});  // 显示为绿色
-                }
-
                 // Eigen::VectorXd x = target.ekf_x();
                 // data["x"] = x[0];
                 // data["vx"] = x[1];

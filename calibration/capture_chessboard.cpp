@@ -17,7 +17,7 @@
 
 const std::string keys = 
     "{help h usage ?  |                                     | 输出命令行参数说明}"
-    "{@config-path c  | configs/calibration.yaml | yaml配置文件路径 }"
+    "{@config-path c  | configs/calibration.yaml            | yaml配置文件路径 }"
     "{o output-folder | assets/chessboard_calib             | 输出文件夹路径   }";
 
 namespace {

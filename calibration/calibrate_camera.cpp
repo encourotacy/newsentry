@@ -9,7 +9,7 @@
 
 const std::string keys =
     "{help h usage ? |                                  | 输出命令行参数说明}"
-    "{config-path c  | configs/calibration.yaml | yaml配置文件路径 }"
+    "{config-path c  | configs/calibration.yaml         | yaml配置文件路径 }"
     "{@input-folder  | assets/chessboard_calib          | 输入文件夹路径   }";
 
 namespace {
