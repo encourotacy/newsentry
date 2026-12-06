@@ -4,9 +4,12 @@ square_size_mm: 30  # 标定板方格边长
 preview_scale: 0.5  # 图像缩放比例（范围在 (0,1] ），缩小图像以加快处理速度
 detect_interval: 2  # 画面检测间隔（单位：帧）
 
-R_gimbal2imubody: [1, 0, 0, 
-                   0, 1, 0, 
-                   0, 0, 1]
+# 电控四元数本体：x 朝后、y 朝右、z 朝上。
+# 视觉云台系：x 朝前、y 朝左、z 朝上。两者绕 z 相差 180°。
+# 行优先。必须和机器人配置里的 R_gimbal2imubody 相同，否则 R_camera2gimbal 对不上。
+R_gimbal2imubody: [-1, 0, 0,
+                   0, -1, 0,
+                   0,  0, 1]
 
 #####-----camera参数-----#####
 camera_name: "hikrobot"

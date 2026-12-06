@@ -76,7 +76,9 @@ void load(const std::string & input_folder, const std::string & config_path,
         auto img = cv::imread(img_path);
         if (img.empty()) break;
 
-        // 读取四元数，计算旋转矩阵和平移向量
+        // 四元数是电控本体到电控世界：x 朝后、y 朝右、z 朝上。
+        // R_gimbal2imubody 把它变到视觉云台系：x 朝前、y 朝左、z 朝上。
+        // 相似变换同时改写本体轴和世界轴，正前方的 yaw 才是 0，而不是 ±180°。
         Eigen::Quaterniond q = read_q(q_path);
         Eigen::Matrix3d R_imubody2world = q.toRotationMatrix();
         Eigen::Matrix3d R_gimbal2world =
