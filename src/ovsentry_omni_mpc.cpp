@@ -20,6 +20,7 @@
 #include "tools/logger.hpp"
 #include "tools/math_tools.hpp"
 #include "tools/recorder.hpp"
+#include "tools/yaml.hpp"
 
 const std::string cli_keys =
     "{help h usage ? |                     | 输出命令行参数说明}"
@@ -46,6 +47,8 @@ int main(int argc, char* argv[]) {
     auto_aim::Solver aim_solver(config_path);
     auto_aim::Tracker tracker(config_path, aim_solver);
     auto_aim::Planner planner(config_path);
+    const double big_yaw_center_offset = tools::deg2rad(
+        tools::read<double>(tools::load(config_path), "big_yaw_center_offset", 4.5));
     omniperception::Decider decider(config_path);
     omniperception::Perceptron perceptron(config_path);
 
@@ -129,8 +132,10 @@ int main(int argc, char* argv[]) {
                     const auto ekf_x = target_for_plan->ekf_x();
                     const double center_yaw = std::atan2(ekf_x[2], ekf_x[0]);
                     command.small_yaw = command.yaw;
-                    command.big_yaw = gimbal.state().big_yaw + tools::limit_rad(center_yaw - gimbal.state().big_yaw);
-                    // 小 yaw 指向装甲板的中心，大 yaw 指向敌方车体的旋转中心
+                    // 小 yaw 指向装甲板。大 yaw 指向敌方车体中心后再偏一个固定角，
+                    // 把小 yaw 关节从摆正位置挪到左右限位的中间，瞄准点不变。
+                    command.big_yaw = gimbal.state().big_yaw + tools::limit_rad(
+                        center_yaw + big_yaw_center_offset - gimbal.state().big_yaw);
                 }
             }
             command.rad2degree();

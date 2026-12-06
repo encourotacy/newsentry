@@ -70,6 +70,9 @@ R_pitch: [1]
 #####-----火控参数-----#####
 yaw_offset: 0.47 # degree
 pitch_offset: -0.95 # degree
+# 小 yaw 摆正时左右限位不对称。自瞄跟踪时，大 yaw 在敌方车体中心上再偏这个角度。
+# 小 yaw 仍指向装甲板，瞄准点不变。正负决定往哪边偏。
+big_yaw_center_offset: 4.5 # degree
 resistance_k: 0.000
 traj_g: 9.6333 # 重力加速度
 
