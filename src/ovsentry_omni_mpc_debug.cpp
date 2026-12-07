@@ -185,6 +185,10 @@ int main(int argc, char* argv[]) {
                     tools::draw_points(img, image_points, {0, 0, 255});  // 显示为红色
                 }
 
+                const double spin_rad_s = target.ekf_x()[7];  // 卡尔曼角速度，rad/s
+                tools::draw_text(
+                    img, fmt::format("spin {:.2f} rad/s", spin_rad_s), {10, 150}, {0, 255, 255});
+
                 // Eigen::VectorXd x = target.ekf_x();
                 // data["x"] = x[0];
                 // data["vx"] = x[1];
