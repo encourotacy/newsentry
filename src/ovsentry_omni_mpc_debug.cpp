@@ -185,9 +185,13 @@ int main(int argc, char* argv[]) {
                     tools::draw_points(img, image_points, {0, 0, 255});  // 显示为红色
                 }
 
-                const double spin_rad_s = target.ekf_x()[7];  // 卡尔曼角速度，rad/s
+                const Eigen::VectorXd ekf_x = target.ekf_x();
+                const double spin_rad_s = ekf_x[7];  // 卡尔曼角速度，rad/s
+                const double distance = std::hypot(ekf_x[0], ekf_x[2], ekf_x[4]);  // 到旋转中心，m
                 tools::draw_text(
                     img, fmt::format("spin {:.2f} rad/s", spin_rad_s), {10, 150}, {0, 255, 255});
+                tools::draw_text(
+                    img, fmt::format("dist {:.2f} m", distance), {10, 180}, {0, 255, 255});
 
                 // Eigen::VectorXd x = target.ekf_x();
                 // data["x"] = x[0];
