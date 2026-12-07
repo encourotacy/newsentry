@@ -218,8 +218,8 @@ Trajectory Planner::get_trajectory(Target& target, double yaw0, double bullet_sp
     for (int i = 0; i < HORIZON; i++) {
         target.predict(DT);
         Eigen::Matrix<double, 2, 1> yaw_pitch_next;
-        if (i == HALF_HORIZON - 1 && debug_) yaw_pitch_next = aim(target, bullet_speed, true);
-        else yaw_pitch_next = aim(target, bullet_speed);
+        // 弹丸到达时刻的那块板。debug_ 只改预测用的时钟，记录瞄准点与它无关。
+        yaw_pitch_next = aim(target, bullet_speed, i == HALF_HORIZON - 1);
         
 
         auto yaw_vel = tools::limit_rad(yaw_pitch_next(0) - yaw_pitch_last(0)) / (2 * DT);

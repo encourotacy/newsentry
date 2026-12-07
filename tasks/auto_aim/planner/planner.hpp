@@ -18,7 +18,7 @@ using Trajectory = Eigen::Matrix<double, 4, HORIZON>;  // yaw, yaw_vel, pitch, p
 
 class Planner {
    public:
-    Eigen::Vector4d aim_xyza;  // 瞄准装甲板位置，调试程序画图用
+    Eigen::Vector4d aim_xyza = Eigen::Vector4d::Zero();  // 瞄准装甲板位置，调试程序画图用
     Planner(const std::string& config_path, bool debug = false);
 
     io::MPCCommand plan(Target target, double bullet_speed);
