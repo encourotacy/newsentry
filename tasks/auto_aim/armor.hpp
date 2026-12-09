@@ -20,10 +20,14 @@ const std::vector<std::string> ARMOR_NAMES = {"sentry", "one",     "two",  "thre
 enum ArmorPriority { FIRST = 1, SECOND, THIRD, FORTH, FIFTH };
 
 const std::unordered_map<ArmorName, ArmorPriority> getPriority = {
-    {ArmorName::SENTRY, ArmorPriority::FORTH},   {ArmorName::ONE, ArmorPriority::FIRST},
-    {ArmorName::TWO, ArmorPriority::FORTH},      {ArmorName::THREE, ArmorPriority::SECOND},
-    {ArmorName::FOUR, ArmorPriority::SECOND},    {ArmorName::FIVE, ArmorPriority::FIFTH},
-    {ArmorName::OUTPOST, ArmorPriority::FIFTH},  {ArmorName::BASE, ArmorPriority::FIFTH},
+    {ArmorName::ONE, ArmorPriority::FIRST},
+    {ArmorName::THREE, ArmorPriority::SECOND},
+    {ArmorName::FOUR, ArmorPriority::SECOND},
+    {ArmorName::SENTRY, ArmorPriority::FORTH},
+    {ArmorName::TWO, ArmorPriority::FORTH},
+    {ArmorName::FIVE, ArmorPriority::FIFTH},
+    {ArmorName::OUTPOST, ArmorPriority::FIFTH},
+    {ArmorName::BASE, ArmorPriority::FIFTH},
     {ArmorName::NOT_ARMOR, ArmorPriority::FIFTH}};
 
 /* 灯条类。

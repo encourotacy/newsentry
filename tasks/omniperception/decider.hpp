@@ -61,12 +61,12 @@ private:
   using PriorityMap = std::unordered_map<auto_aim::ArmorName, auto_aim::ArmorPriority>;
 
   const PriorityMap mode1 = {
-    {auto_aim::ArmorName::ONE, auto_aim::ArmorPriority::SECOND},
-    {auto_aim::ArmorName::TWO, auto_aim::ArmorPriority::FORTH},
     {auto_aim::ArmorName::THREE, auto_aim::ArmorPriority::FIRST},
     {auto_aim::ArmorName::FOUR, auto_aim::ArmorPriority::FIRST},
+    {auto_aim::ArmorName::ONE, auto_aim::ArmorPriority::SECOND},
     {auto_aim::ArmorName::FIVE, auto_aim::ArmorPriority::THIRD},
     {auto_aim::ArmorName::SENTRY, auto_aim::ArmorPriority::THIRD},
+    {auto_aim::ArmorName::TWO, auto_aim::ArmorPriority::FORTH},
     {auto_aim::ArmorName::OUTPOST, auto_aim::ArmorPriority::FIFTH},
     {auto_aim::ArmorName::BASE, auto_aim::ArmorPriority::FIFTH},
     {auto_aim::ArmorName::NOT_ARMOR, auto_aim::ArmorPriority::FIFTH}};
@@ -81,12 +81,24 @@ private:
     {auto_aim::ArmorName::OUTPOST, auto_aim::ArmorPriority::THIRD},
     {auto_aim::ArmorName::BASE, auto_aim::ArmorPriority::THIRD},
     {auto_aim::ArmorName::NOT_ARMOR, auto_aim::ArmorPriority::THIRD}};
+
+  const PriorityMap mode3 = {
+    {auto_aim::ArmorName::ONE, auto_aim::ArmorPriority::FIRST},
+    {auto_aim::ArmorName::THREE, auto_aim::ArmorPriority::SECOND},
+    {auto_aim::ArmorName::FOUR, auto_aim::ArmorPriority::SECOND},
+    {auto_aim::ArmorName::SENTRY, auto_aim::ArmorPriority::FORTH},
+    {auto_aim::ArmorName::TWO, auto_aim::ArmorPriority::FORTH},
+    {auto_aim::ArmorName::FIVE, auto_aim::ArmorPriority::FIFTH},
+    {auto_aim::ArmorName::OUTPOST, auto_aim::ArmorPriority::FIFTH},
+    {auto_aim::ArmorName::BASE, auto_aim::ArmorPriority::FIFTH},
+    {auto_aim::ArmorName::NOT_ARMOR, auto_aim::ArmorPriority::FIFTH}};
 };
 
 enum PriorityMode
 {
   MODE_ONE = 1,
-  MODE_TWO
+  MODE_TWO,
+  MODE_THREE
 };
 
 }  // namespace omniperception

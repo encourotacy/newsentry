@@ -192,7 +192,8 @@ void Decider::set_priority(std::list<auto_aim::Armor> & armors)
 {
   if (armors.empty()) return;
 
-  const PriorityMap & priority_map = (mode_ == MODE_ONE) ? mode1 : mode2;
+  const PriorityMap & priority_map =
+    mode_ == MODE_ONE ? mode1 : mode_ == MODE_THREE ? mode3 : mode2;
   for (auto & armor : armors) {
     armor.priority_ = priority_map.at(armor.name_);
   }
