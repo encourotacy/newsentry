@@ -29,17 +29,17 @@ public:
   Eigen::Vector2d delta_angle(
     const std::list<auto_aim::Armor> & armors, const std::string & camera);
 
-  bool armor_filter(std::list<auto_aim::Armor> & armors);
+  bool armor_filter(
+    std::list<auto_aim::Armor> & armors, const std::vector<uint8_t> & ignore_ids);
 
   void set_priority(std::list<auto_aim::Armor> & armors);
-  // 对队列中的每一个 DetectionResult 进行过滤，同时将 DetectionResult 排序
-  void sort(std::vector<DetectionResult> & detection_queue);
+  // 对队列中的每一个 DetectionResult 进行过滤，同时将 DetectionResult 排序。
+  // ignore_ids 是导航发来的机器人编号。
+  void sort(
+    std::vector<DetectionResult> & detection_queue, const std::vector<uint8_t> & ignore_ids);
 
   Eigen::Vector4d get_target_info(
     const std::list<auto_aim::Armor> & armors, const std::list<auto_aim::Target> & targets);
-
-  // 导航忽略名单。bit0 是 1 号英雄，bit5 是 6 号哨兵，bit7 是 8 号基地。
-  void set_ignore_ids(uint8_t ignore_ids);
 
   void get_auto_aim_target(
     std::list<auto_aim::Armor> & armors, const std::vector<int8_t> & auto_aim_target);
@@ -56,7 +56,6 @@ private:
   int mode_;
   auto_aim::Color enemy_color_;
   std::unordered_map<std::string, CameraGeometry> cameras_;
-  uint8_t ignore_mask_ = 0;
 
   // 定义ArmorName到ArmorPriority的映射类型
   using PriorityMap = std::unordered_map<auto_aim::ArmorName, auto_aim::ArmorPriority>;

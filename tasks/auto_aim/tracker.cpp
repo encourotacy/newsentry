@@ -1,5 +1,7 @@
 #include "tracker.hpp"
 
+#include <algorithm>
+
 #include "tools/math_tools.hpp"
 #include "tools/yaml.hpp"
 
@@ -34,15 +36,18 @@ int robot_id(ArmorName name) {
 }
 }  // namespace
 
-void Tracker::filter(std::list<Armor> &armors, cv::Point2f img_center, size_t ignore_ids) {
+void Tracker::filter(std::list<Armor> &armors, cv::Point2f img_center,
+                     const std::vector<uint8_t> &ignore_ids) {
     // 过滤掉非敌方装甲板
     armors.remove_if([&](const Armor &a) { return a.color_ != enemy_color_; });
 
-    // 导航忽略名单。位定义与 ArmorIgnoreSubscriber 一致：bit0 是 1 号。
-    if (ignore_ids != 0) {
+    // 导航忽略名单，元素是机器人编号。
+    if (!ignore_ids.empty()) {
         armors.remove_if([&](const Armor &a) {
             const int id = robot_id(a.name_);
-            return id > 0 && id <= 8 && (ignore_ids & (size_t{1} << (id - 1))) != 0;
+            return id > 0 &&
+                   std::find(ignore_ids.begin(), ignore_ids.end(), static_cast<uint8_t>(id)) !=
+                       ignore_ids.end();
         });
     }
 

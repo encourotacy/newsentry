@@ -170,17 +170,19 @@ Eigen::Vector2d Decider::delta_angle(
   return delta_angle;
 }
 
-bool Decider::armor_filter(std::list<auto_aim::Armor> & armors)
+bool Decider::armor_filter(
+  std::list<auto_aim::Armor> & armors, const std::vector<uint8_t> & ignore_ids)
 {
   if (armors.empty()) return true;
 
   armors.remove_if([&](const auto_aim::Armor & a) { return a.color_ != enemy_color_; });
 
-  // 导航 /request_auto_aim_ignore：对应位为 1 的机器人不打
+  // 导航 /request_auto_aim_ignore：名单里的机器人编号不打
   armors.remove_if([&](const auto_aim::Armor & a) {
     const int id = robot_id(a.name_);
-    if (id <= 0 || id > 8) return false;
-    return (ignore_mask_ & static_cast<uint8_t>(1u << (id - 1))) != 0;
+    if (id <= 0) return false;
+    return std::find(ignore_ids.begin(), ignore_ids.end(), static_cast<uint8_t>(id)) !=
+           ignore_ids.end();
   });
 
   return armors.empty();
@@ -196,13 +198,14 @@ void Decider::set_priority(std::list<auto_aim::Armor> & armors)
   }
 }
 
-void Decider::sort(std::vector<DetectionResult> & detection_queue)
+void Decider::sort(
+  std::vector<DetectionResult> & detection_queue, const std::vector<uint8_t> & ignore_ids)
 {
   if (detection_queue.empty()) return;
 
   // 对每个 DetectionResult 调用 armor_filter 和 set_priority
   for (auto & dr : detection_queue) {
-    armor_filter(dr.armors);
+    armor_filter(dr.armors, ignore_ids);
     set_priority(dr.armors);
 
     // 对每个 DetectionResult 中的 armors 进行排序
@@ -239,8 +242,6 @@ Eigen::Vector4d Decider::get_target_info(
 
   return Eigen::Vector4d::Zero();
 }
-
-void Decider::set_ignore_ids(uint8_t ignore_ids) { ignore_mask_ = ignore_ids; }
 
 void Decider::get_auto_aim_target(
   std::list<auto_aim::Armor> & armors, const std::vector<int8_t> & auto_aim_target)

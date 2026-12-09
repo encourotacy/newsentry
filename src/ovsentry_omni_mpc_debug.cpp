@@ -105,9 +105,8 @@ int main(int argc, char* argv[]) {
 
             if (tracker.state() == "lost") {
                 chain_name = "omni";
-                decider.set_ignore_ids(armor_ignore.ignore_ids());
                 auto detection_queue = perceptron.get_detection_queue();
-                decider.sort(detection_queue);
+                decider.sort(detection_queue, armor_ignore.ignore_ids());
                 const io::Command omni = decider.decide(detection_queue);
                 command = {};
                 command.control = omni.control;

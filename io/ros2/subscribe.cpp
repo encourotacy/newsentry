@@ -4,8 +4,9 @@
 #include <fastcdr/FastBuffer.h>
 
 #include <atomic>
-#include <cmath>
+#include <cstdint>
 #include <mutex>
+#include <vector>
 #include <rclcpp/rclcpp.hpp>
 #include <std_msgs/msg/int32.hpp>
 #include <thread>
@@ -68,7 +69,7 @@ class ArmorIgnoreSubscriber::Impl {
         if (self_initialized_ && rclcpp::ok()) rclcpp::shutdown();
     }
 
-    size_t ignore_ids() const {
+    std::vector<uint8_t> ignore_ids() const {
         std::lock_guard<std::mutex> lock(mutex_);
         return ignore_ids_;
     }
@@ -83,14 +84,16 @@ class ArmorIgnoreSubscriber::Impl {
             eprosima::fastcdr::Cdr cdr(buffer);  // 创建 CDR 读取器
             cdr.read_encapsulation();            // 读取 CDR 封装头
 
-            // 读取数据
-            uint8_t ignore_ids = 0;
+            // RequestAutoAimIgnore.data 就是要屏蔽的机器人编号。
+            // 1 英雄，2 工程，3/4 步兵，6 哨兵，7 前哨站，8 基地。
+            std::vector<uint8_t> ignore_ids;
             uint32_t count = 0;
             cdr >> count;
+            ignore_ids.reserve(count);
             for (uint32_t i = 0; i < count; ++i) {
                 uint8_t id = 0;
                 cdr >> id;
-                if( id > 0 && id <= 8) ignore_ids += static_cast<uint8_t>(std::pow(2, --id));
+                if (id >= 1 && id <= 8) ignore_ids.push_back(id);
             }
 
             {
@@ -103,7 +106,7 @@ class ArmorIgnoreSubscriber::Impl {
     }
 
     mutable std::mutex mutex_;
-    uint8_t ignore_ids_;
+    std::vector<uint8_t> ignore_ids_;
     bool self_initialized_ = false;
     std::shared_ptr<rclcpp::Node> node_;
     std::shared_ptr<rclcpp::GenericSubscription> subscription_;
@@ -111,7 +114,7 @@ class ArmorIgnoreSubscriber::Impl {
     std::thread spin_thread_;
 };
 
-uint8_t ArmorIgnoreSubscriber::ignore_ids() const { return impl_->ignore_ids(); }
+std::vector<uint8_t> ArmorIgnoreSubscriber::ignore_ids() const { return impl_->ignore_ids(); }
 
 //=== State ===
 class StateSubscriber::Impl {

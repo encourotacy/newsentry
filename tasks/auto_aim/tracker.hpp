@@ -2,7 +2,9 @@
 #define AUTO_AIM__TRACKER_HPP
 
 #include <chrono>
+#include <cstdint>
 #include <string>
+#include <vector>
 
 #include "armor.hpp"
 #include "solver.hpp"
@@ -16,9 +18,9 @@ class Tracker {
 
     std::string state() const { return state_; };
 
-    // ignore_ids 是导航忽略名单的位掩码，bit0 为 1 号，bit7 为 8 号。0 表示都不忽略。
+    // ignore_ids 是导航发来的机器人编号。空列表表示都不忽略。
     void filter(std::list<Armor>& armors, cv::Point2f img_center,
-                size_t ignore_ids = static_cast<size_t>(0));
+                const std::vector<uint8_t>& ignore_ids = {});
 
     std::list<Target> track(std::list<Armor>& armors, std::chrono::steady_clock::time_point t);
 
